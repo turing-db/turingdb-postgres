@@ -195,7 +195,8 @@ def fk(
 @app.command()
 def graph(
     name: str = typer.Argument(..., help="Name of the TuringDB graph to build."),
-    host: str = typer.Option("http://localhost:6666", help="TuringDB server URL."),
+    host: str = typer.Option("localhost", help="TuringDB server host name or IP address."),
+    port: int = typer.Option(6666, help="TuringDB server port."),
     schema: Optional[list[str]] = typer.Option(
         None, "--schema", help="Only include tables in this schema. Repeatable."
     ),
@@ -263,9 +264,9 @@ def graph(
         console.print("\n[dim]dry run — nothing was imported.[/]")
         return
 
-    console.print(f"\nImporting into TuringDB graph [bold]{name}[/] @ {host}…")
+    console.print(f"\nImporting into TuringDB graph [bold]{name}[/] @ {host}:{port}…")
     try:
-        stats = db.import_graph(name, nodes, edges, host=host, recreate=not append)
+        stats = db.import_graph(name, nodes, edges, host=host, port=port, recreate=not append)
     except Exception as exc:  # noqa: BLE001
         console.print(f"[red]✗ import failed:[/] {exc}")
         raise typer.Exit(1)
@@ -285,7 +286,8 @@ def vector(
     table: Optional[str] = typer.Option(None, "--table", help="Table holding the vectors (with --key/--column)."),
     key: Optional[str] = typer.Option(None, "--key", help="Integer id column (joins results back to nodes)."),
     column: Optional[str] = typer.Option(None, "--column", help="Column holding the embedding array."),
-    host: str = typer.Option("http://localhost:6666", help="TuringDB server URL."),
+    host: str = typer.Option("localhost", help="TuringDB server host name or IP address."),
+    port: int = typer.Option(6666, help="TuringDB server port."),
     graph: Optional[str] = typer.Option(None, "--graph", help="Set this graph as context before indexing."),
     metric: str = typer.Option("COSINE", help="Distance metric: COSINE or EUCLID."),
     dimension: Optional[int] = typer.Option(
@@ -315,6 +317,7 @@ def vector(
             key=key,
             column=column,
             host=host,
+            port=port,
             graph=graph,
             metric=metric,
             dimension=dimension,

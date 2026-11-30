@@ -400,7 +400,8 @@ class PostgresDump:
         nodes,
         edges=(),
         *,
-        host: str = "http://localhost:6666",
+        host: str = "localhost",
+        port: int = 6666,
         recreate: bool = True,
         **importer_kwargs,
     ) -> dict:
@@ -411,7 +412,7 @@ class PostgresDump:
         """
         from .graph import GraphImporter
 
-        importer = GraphImporter(self, graph, host=host, verbose=self.verbose, **importer_kwargs)
+        importer = GraphImporter(self, graph, host=host, port=port, verbose=self.verbose, **importer_kwargs)
         return importer.run(nodes, edges, recreate=recreate)
 
     def import_graph_tree(
@@ -420,7 +421,8 @@ class PostgresDump:
         query: str,
         levels,
         *,
-        host: str = "http://localhost:6666",
+        host: str = "localhost",
+        port: int = 6666,
         recreate: bool = True,
         **importer_kwargs,
     ) -> dict:
@@ -431,14 +433,15 @@ class PostgresDump:
         """
         from .graph import GraphImporter
 
-        importer = GraphImporter(self, graph, host=host, verbose=self.verbose, **importer_kwargs)
+        importer = GraphImporter(self, graph, host=host, port=port, verbose=self.verbose, **importer_kwargs)
         return importer.import_tree(query, levels, recreate=recreate)
 
     def import_graph_from_schema(
         self,
         graph: str,
         *,
-        host: str = "http://localhost:6666",
+        host: str = "localhost",
+        port: int = 6666,
         schemas: Sequence[str] | None = None,
         include: Sequence[str] | None = None,
         exclude: Sequence[str] | None = None,
@@ -461,7 +464,7 @@ class PostgresDump:
                 print(f"• {note}")
         if not nodes:
             raise ValueError("no tables selected to import")
-        return self.import_graph(graph, nodes, edges, host=host, recreate=recreate, **importer_kwargs)
+        return self.import_graph(graph, nodes, edges, host=host, port=port, recreate=recreate, **importer_kwargs)
 
     def build_vector_index(
         self,
@@ -471,7 +474,8 @@ class PostgresDump:
         table: str | None = None,
         key: str | None = None,
         column: str | None = None,
-        host: str = "http://localhost:6666",
+        host: str = "localhost",
+        port: int = 6666,
         graph: str | None = None,
         metric: str = "COSINE",
         dimension: int | None = None,
@@ -496,6 +500,7 @@ class PostgresDump:
             index,
             sql,
             host=host,
+            port=port,
             graph=graph,
             metric=metric,
             dimension=dimension,
