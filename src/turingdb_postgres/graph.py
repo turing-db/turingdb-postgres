@@ -126,7 +126,8 @@ class GraphImporter:
         source: "PostgresDump",
         graph: str,
         *,
-        host: str = "http://localhost:6666",
+        host: str = "localhost",
+        port: int = 6666,
         client=None,
         batch_nodes: int = 500,
         batch_edges: int = 100,
@@ -139,7 +140,7 @@ class GraphImporter:
 
         self.source = source
         self.graph = graph
-        self.client = client or TuringDB(host=host)
+        self.client = client or TuringDB(host=host, port=port)
         self.batch_nodes = batch_nodes
         self.batch_edges = batch_edges
         self.stream_batch = stream_batch
@@ -650,7 +651,8 @@ def build_vector_index(
     index: str,
     sql: str,
     *,
-    host: str = "http://localhost:6666",
+    host: str = "localhost",
+    port: int = 6666,
     graph: str | None = None,
     metric: str = "COSINE",
     dimension: int | None = None,
@@ -722,7 +724,7 @@ def build_vector_index(
         raise ValueError("no vectors to index (every row was null, empty, or the wrong width)")
     log(f"  wrote {n:,} vectors (dim {dim})" + (f", skipped {skipped}" if skipped else ""))
 
-    client = TuringDB(host=host)
+    client = TuringDB(host=host, port=port)
     if graph:
         client.set_graph(graph)
     try:

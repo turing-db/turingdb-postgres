@@ -116,7 +116,7 @@ anything that can't be mapped cleanly — composite keys, tables without a prima
 key, a column name that carries two different types — is **reported, not
 silently dropped**.
 
-Options: `--host` (default `http://localhost:6666`), `--schema` / `--include` /
+Options: `--host` and `--port` (default `localhost` and `6666`), `--schema` / `--include` /
 `--exclude` to scope which tables are used, `--append` to add to an existing
 graph instead of clearing it, `--include-arrays`, `--dry-run`.
 
@@ -138,7 +138,7 @@ skipped.
 > `--turing-dir` you started the server with (default `~/.turing`) — the file is
 > placed in its `data/` subfolder for you.
 
-Options: `--host`, `--graph`, `--metric COSINE|EUCLID`, `--dimension`,
+Options: `--host`, `--port`, `--graph`, `--metric COSINE|EUCLID`, `--dimension`,
 `--turing-dir`, `--limit`.
 
 ### `status` / `stop` — manage the container
